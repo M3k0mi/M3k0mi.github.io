@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=2"/><meta name="theme-color" content="#222"/><meta http-equiv="X-UA-COMPATIBLE" content="IE=edge,chrome=1"/><meta name="renderer" content="webkit"/><link rel="icon" type="image/ico" sizes="32x32" href="/assets/favicon.ico"/><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"/><link rel="alternate" href="/rss.xml" title="Hexo" type="application/rss+xml"><link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml"><link rel="alternate" type="application/json" title="Hexo" href="http://example.com/feed.json"/><link rel="preconnect" href="https://s4.zstatic.net"/><link rel="preconnect" href="https://at.alicdn.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7CFredericka%20the%20Great:400,400italic,700,700italic%7CNoto%20Serif%20JP:400,400italic,700,700italic%7CNoto%20Serif%20SC:400,400italic,700,700italic%7CInconsolata:400,400italic,700,700italic&display=swap&subset=latin,latin-ext" media="none" onload="this.media&#x3D;&#39;all&#39;"><link rel="modulepreload" href="/js/siteInit.js"></link><link rel="modulepreload" href="/js/nyx-player-UPPO7BYX.js"></link><link rel="modulepreload" href="/js/copy-tex-5STYIE63.js"></link><link rel="modulepreload" href="/js/post-334ET5E5.js"></link><link rel="modulepreload" href="/js/chunk-DFCEGBBB.js"></link><link rel="modulepreload" href="/js/index.esm-B4RECZT4.js"></link><link rel="modulepreload" href="/js/chunk-QVLATSQN.js"></link><link rel="modulepreload" href="/js/chunk-SK7HHSJC.js"></link><link rel="stylesheet" href="/css/siteInit.css" media="none" onload="this.media&#x3D;&#39;all&#39;"></link><link rel="preload" href="https://www.dmoe.cc/random.php?362cd833f4" as="image" fetchpriority="high"><link rel="preload" href="https://www.dmoe.cc/random.php?f99ce0f460" as="image" fetchpriority="high"><link rel="preload" href="https://www.dmoe.cc/random.php?28fc2acf1c" as="image" fetchpriority="high"><link rel="preload" href="https://www.dmoe.cc/random.php?b65f114a1a" as="image" fetchpriority="high"><link rel="preload" href="https://www.dmoe.cc/random.php?20c57d554a" as="image" fetchpriority="high"><link rel="preload" href="https://www.dmoe.cc/random.php?a5ba9aee08" as="image" fetchpriority="high"><meta name="keywords" content="c++"/><link rel="canonical" href="http://example.com/2026/12/19/c++%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/"><link rel="stylesheet" href="/css/post.css?v=0.5.4"><link rel="stylesheet" href="/css/mermaid.css?v=0.5.4"><!-- 临时处理--><link rel="stylesheet" media="none" onload="this.media='all'" href="https://s4.zstatic.net/ajax/libs/KaTeX/0.16.9/katex.min.css"><title>c++进阶知识</title><meta name="generator" content="Hexo 7.3.0"></head><body itemscope itemtype="http://schema.org/WebPage"><div id="loading"><div class="cat"><div class="body"></div><div class="head"><div class="face"></div></div><div class="foot"><div class="tummy-end"></div><div class="bottom"></div><div class="legs left"></div><div class="legs right"></div></div><div class="paw"><div class="hands left"></div><div class="hands right"></div></div></div></div><div id="pagefind_mount"></div><div id="container"><header id="header" itemscope itemtype="http://schema.org/WPHeader"><div class="inner"><div id="brand"><div class="pjax"><h1 itemprop="name headline">c++进阶知识</h1><div class="meta"><span class="item" title="创建时间：2026-12-19 18:25:49"><span class="icon"><i class="ic i-calendar"></i></span><span class="text">发表于</span><time itemprop="dateCreated datePublished" datetime="2026-12-19T18:25:49+08:00">2026-12-19</time></span><span class="item" title="本文字数"><span class="icon"><i class="ic i-pen"></i></span><span class="text">本文字数</span><span>2.7k</span><span class="text">字</span></span><span class="item" title="阅读时长"><span class="icon"><i class="ic i-clock"></i></span><span class="text">阅读时长</span><span>2 分钟</span></span></div></div></div><nav id="nav"><div class="inner"><div class="toggle"><div class="lines" aria-label="切换导航栏"><span class="line"></span><span class="line"></span><span class="line"></span></div></div><ul class="menu"><li class="item title"><a href="/" rel="start">testName</a></li></ul><ul class="right" id="rightNav"><li class="item theme"><i class="ic i-sun"></i></li><li class="item search"><i class="ic i-search"></i></li></ul></div></nav></div><div class="pjax" id="imgs"><ul><li class="item" style="background-image: url(&quot;https://www.dmoe.cc/random.php?362cd833f4&quot;);"></li><li class="item" style="background-image: url(&quot;https://www.dmoe.cc/random.php?f99ce0f460&quot;);"></li><li class="item" style="background-image: url(&quot;https://www.dmoe.cc/random.php?28fc2acf1c&quot;);"></li><li class="item" style="background-image: url(&quot;https://www.dmoe.cc/random.php?b65f114a1a&quot;);"></li><li class="item" style="background-image: url(&quot;https://www.dmoe.cc/random.php?20c57d554a&quot;);"></li><li class="item" style="background-image: url(&quot;https://www.dmoe.cc/random.php?a5ba9aee08&quot;);"></li></ul></div></header><div id="waves"><svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path></defs><g class="parallax"><use xlink:href="#gentle-wave" x="48" y="0"></use><use xlink:href="#gentle-wave" x="48" y="3"></use><use xlink:href="#gentle-wave" x="48" y="5"></use><use xlink:href="#gentle-wave" x="48" y="7"></use></g></svg></div><main><div class="inner"><div class="pjax" id="main"><div class="article wrap"><div class="breadcrumb" itemListElement itemscope itemtype="https://schema.org/BreadcrumbList"><i class="ic i-home"></i><span><a href="/">首页</a></span><i class="ic i-angle-right"></i><span itemprop="itemListElement" itemscope="itemscope" itemtype="https://schema.org/ListItem"><a href="/categories/c/" itemprop="item" rel="index" title="分类于c++"><span itemprop="name">c++<meta itemprop="position" content="0"/></span></a></span><i class="ic i-angle-right"></i><span class="current" itemprop="itemListElement" itemscope="itemscope" itemtype="https://schema.org/ListItem"><a href="/categories/c/%E7%AC%94%E8%AE%B0/" itemprop="item" rel="index" title="分类于笔记"><span itemprop="name">笔记<meta itemprop="position" content="1"/></span></a></span></div><article class="post block" itemscope="itemscope" itemtype="http://schema.org/Article" data-pagefind-body="data-pagefind-body" lang="zh-CN"><link itemprop="mainEntityOfPage" href="http://example.com/2026/12/19/c++%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/"/><span hidden="hidden" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person"><meta itemprop="image" content="/assets/avatar.jpg"/><meta itemprop="name" content="John Doe"/><meta itemprop="description" content=", "/></span><span hidden="hidden" itemprop="publisher" itemscope="itemscope" itemtype="http://schema.org/Organization"><meta itemprop="name" content="Hexo"/></span><div class="body md" itemprop="articleBody"><h3 id="文件输入输出"><a href="#文件输入输出" class="headerlink" title="文件输入输出"></a>文件输入输出</h3><pre><code class="c++">freopen(文件名,模式,标准流文件)
+</code></pre>
+<h4 id="模式"><a href="#模式" class="headerlink" title="模式"></a>模式</h4><p>r只读<br>w只写</p>
+<pre><code class="c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cstdio&gt;
+
+using namespace std;
+
+int main()
+&#123;
+    freopen(&quot;shturl.c&quot;, &quot;r&quot;, stdin);
+    freopen(&quot;hello.out&quot;, &quot;w&quot;, stdout);
+    string str;
+    cin &gt;&gt; str;
+    cout &lt;&lt; str &lt;&lt; endl;
+    return 0;
+&#125;
+</code></pre>
+<ul>
+<li>freopen(“shturl.c”, “r”, stdin)<code>：把输入重定向，从 </code>shturl.c 文件读取内容</li>
+<li>freopen(“hello.out”, “w”, stdout)：把输出重定向，写入 hello.out文件</li>
+</ul>
+<h3 id="c风格的输出"><a href="#c风格的输出" class="headerlink" title="c风格的输出"></a>c风格的输出</h3><h4 id="printf"><a href="#printf" class="headerlink" title="printf"></a>printf</h4><pre><code class="c">printf(格式控制字符串, 输出列表)
+</code></pre>
+<pre><code class="c">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+using namespace std;
+
+int main()
+&#123;
+    int n;
+    char s[105];
+    cin &gt;&gt; n &gt;&gt; s;
+
+    printf(&quot;Hello, world!\n&quot;);
+    printf(&quot;%dst hello world!\n&quot;, n);
+    printf(&quot;%dst hello %s&quot;, n, s);
+
+    return 0;
+&#125;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th align="left">数据类型及显示</th>
+<th align="left">占位符</th>
+<th align="left">示例数据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">int</td>
+<td align="left">%d</td>
+<td align="left">−392</td>
+</tr>
+<tr>
+<td align="left">char</td>
+<td align="left">%c</td>
+<td align="left">‘A’</td>
+</tr>
+<tr>
+<td align="left">long long</td>
+<td align="left">%lld</td>
+<td align="left">−12345678912345</td>
+</tr>
+<tr>
+<td align="left">double</td>
+<td align="left">%f</td>
+<td align="left">39.2</td>
+</tr>
+<tr>
+<td align="left">C 风格字符串</td>
+<td align="left">%s</td>
+<td align="left">“ABCDE”</td>
+</tr>
+<tr>
+<td align="left">指针</td>
+<td align="left">%p</td>
+<td align="left">0x7ffee7539a5c</td>
+</tr>
+<tr>
+<td align="left">八进制整数</td>
+<td align="left">%o</td>
+<td align="left">27</td>
+</tr>
+<tr>
+<td align="left">十六进制整数</td>
+<td align="left">% x 或 % X</td>
+<td align="left">F5C</td>
+</tr>
+<tr>
+<td align="left">打印一个百分号</td>
+<td align="left">%%</td>
+<td align="left">%</td>
+</tr>
+</tbody></table>
+<h3 id="c风格的输入"><a href="#c风格的输入" class="headerlink" title="c风格的输入"></a>c风格的输入</h3><pre><code class="c">scanf(格式控制字符串，输入列表);
+</code></pre>
+<pre><code class="c">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+using namespace std;
+int main()
+&#123;
+    string s;
+    char c[105];
+    scanf(&quot;%s&quot;, &amp;s);  // 错误
+    scanf(&quot;%s&quot;, c);   // 数组不需要加 &amp;
+    printf(&quot;%s&quot;, c);
+    return 0;
+&#125;
+</code></pre>
+<h3 id="cmath库"><a href="#cmath库" class="headerlink" title="cmath库"></a>cmath库</h3><p>头文件：<code>#include &lt;cmath&gt;</code></p>
+<h4 id="幂运算"><a href="#幂运算" class="headerlink" title="幂运算"></a>幂运算</h4><ul>
+<li><code>sqrt(double x)</code>：开平方</li>
+<li><code>pow(double x, double y)</code>：求 x 的 y 次方</li>
+</ul>
+<h4 id="绝对值"><a href="#绝对值" class="headerlink" title="绝对值"></a>绝对值</h4><ul>
+<li><code>abs(int x)</code>：int 整数绝对值</li>
+<li><code>abs(long int x)</code>：long int 绝对值</li>
+<li><code>fabs(double x)</code>：double 浮点数绝对值</li>
+</ul>
+<h4 id="取整函数"><a href="#取整函数" class="headerlink" title="取整函数"></a>取整函数</h4><ul>
+<li><code>ceil(double x)</code>：向上取整</li>
+<li><code>floor(double x)</code>：向下取整</li>
+<li><code>round(double x)</code>：四舍五入</li>
+</ul>
+<h3 id="函数定义"><a href="#函数定义" class="headerlink" title="函数定义"></a>函数定义</h3><p><strong>数</strong>：事先定义好的代码模块，定义后可以在程序多处重复使用。 作用：降低编程难度、代码复用。</p>
+<p>函数定义格式：</p>
+<pre><code>数据类型 函数名(形式参数表)
+&#123;
+    函数体…
+&#125;
+</code></pre>
+<ul>
+<li>数据类型：函数返回值的类型，不需要返回值就写 <code>void</code></li>
+<li>函数名：自己取的名字，命名规则同变量</li>
+<li>形式参数表：括号里的参数，多个用逗号隔开；没有参数可以空或者写 <code>void</code></li>
+<li>函数体：大括号内，写这个函数要完成的逻辑</li>
+</ul>
+<h3 id="函数调用"><a href="#函数调用" class="headerlink" title="函数调用"></a>函数调用</h3><p>运行函数代码的方式</p>
+<ol>
+<li>调用时要给出实际参数（实参）；</li>
+<li>实际参数替换定义里的形式参数（形参）；</li>
+<li>函数调用结束后得到返回值。</li>
+</ol>
+<p>返回值函数定义</p>
+<pre><code class="c">int Max(int x, int y)
+&#123;
+    return x &gt; y ? x : y;
+&#125;
+</code></pre>
+<ul>
+<li>int&#96;：返回值类型</li>
+<li><code>Max</code>：函数名</li>
+<li><code>x,y</code>：形参</li>
+<li><code>return</code>：带回结果；<code>? :</code> 是三目运算符，等价于取两者较大值</li>
+</ul>
+<p>有返回值函数调用</p>
+<pre><code class="c">int mx;
+mx = Max(10, 12);
+cout &lt;&lt; mx &lt;&lt; endl;
+</code></pre>
+<ul>
+<li><code>10,12</code> 是实参，传给形参 <code>x,y</code></li>
+<li>函数返回结果赋值给变量 <code>mx</code>，再输出</li>
+</ul>
+<h3 id="结构体定义"><a href="#结构体定义" class="headerlink" title="结构体定义"></a>结构体定义</h3><p>先定义结构体类型，后续再定义变量（也可以定义结构体数组）</p>
+<pre><code class="c++">struct 结构体类型名
+&#123;
+    成员变量;
+    成员函数;
+&#125;;
+</code></pre>
+<pre><code class="c++">struct Student
+&#123;
+    string name;
+    int age;
+    char gender;
+&#125;;
+// 定义结构体数组：可以存放 100 个 Student 类型
+Student sList[100];
+</code></pre>
+<pre><code class="c++">struct 结构体类型名
+&#123;
+    成员表;
+    成员函数;
+&#125; 结构体变量表;
+</code></pre>
+<pre><code class="c++">struct Student
+&#123;
+    string name;
+    int age;
+    char gender;
+&#125; sList[100];
+</code></pre>
+<div class="tags"><a href="/tags/c/" rel="tag"><i class="ic i-tag"></i>c++</a></div></div><footer><div class="meta"><span class="item"><span class="icon"><i class="ic i-calendar-check"></i></span><span class="text">更新于 </span><time title="修改时间：2026-12-19 23:36:50" itemprop="dateModified" datetime="2026-12-19T23:36:50+08:00">2026-12-19</time></span></div><div class="reward"><button><i class="ic i-heartbeat"></i>赞赏</button><p>请我喝[茶]~(￣▽￣)~*</p><div id="qr"><div><img loading="lazy" src="/assets/wechatpay.png" alt="John Doe 微信支付"/><p>微信支付</p></div><div><img loading="lazy" src="/assets/alipay.png" alt="John Doe 支付宝"/><p>支付宝</p></div></div></div><div id="copyright"><ul><li class="author"><strong>本文作者：</strong>John Doe<i class="ic i-at"><em>@</em></i>Hexo</li><li class="link"><strong>本文链接：</strong><a href="http://example.com/2026/12/19/c++%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/" title="c++进阶知识">http://example.com/2026/12/19/c++进阶知识/</a></li><li class="license"><strong>版权声明：</strong>本站所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh"><i class="ic i-creative-commons"><em>(CC)</em></i>BY-NC-SA</a> 许可协议。转载请注明出处！</li></ul></div></footer></article></div><div class="post-nav"><div class="item left"><a href="/2026/12/18/c++%E5%85%A5%E9%97%A8%E5%9F%BA%E7%A1%80%E5%9B%9B/" rel="prev" itemprop="url" data-background-image="https:&#x2F;&#x2F;www.dmoe.cc&#x2F;random.php?aa250467a7" title="c++入门基础4"><span class="type">上一篇</span><span class="category"><i class="ic i-flag"></i>笔记</span><h3>c++入门基础4</h3></a></div><div class="item right"><a href="/2026/12/20/c++%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%862/" rel="next" itemprop="url" data-background-image="https:&#x2F;&#x2F;www.dmoe.cc&#x2F;random.php?d8e0425c06" title="c++进阶知识2"><span class="type">下一篇</span><span class="category"><i class="ic i-flag"></i>笔记</span><h3>c++进阶知识2</h3></a></div></div><div class="wrap" id="comments"></div></div><div id="sidebar"><div class="inner"><div class="panels"><div class="inner"><div class="contents panel pjax" data-title="文章目录"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA"><span class="toc-number">1.</span> <span class="toc-text">文件输入输出</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.1.</span> <span class="toc-text">模式</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#c%E9%A3%8E%E6%A0%BC%E7%9A%84%E8%BE%93%E5%87%BA"><span class="toc-number">2.</span> <span class="toc-text">c风格的输出</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#printf"><span class="toc-number">2.1.</span> <span class="toc-text">printf</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#c%E9%A3%8E%E6%A0%BC%E7%9A%84%E8%BE%93%E5%85%A5"><span class="toc-number">3.</span> <span class="toc-text">c风格的输入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#cmath%E5%BA%93"><span class="toc-number">4.</span> <span class="toc-text">cmath库</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B9%82%E8%BF%90%E7%AE%97"><span class="toc-number">4.1.</span> <span class="toc-text">幂运算</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BB%9D%E5%AF%B9%E5%80%BC"><span class="toc-number">4.2.</span> <span class="toc-text">绝对值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%96%E6%95%B4%E5%87%BD%E6%95%B0"><span class="toc-number">4.3.</span> <span class="toc-text">取整函数</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89"><span class="toc-number">5.</span> <span class="toc-text">函数定义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8"><span class="toc-number">6.</span> <span class="toc-text">函数调用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%93%E6%9E%84%E4%BD%93%E5%AE%9A%E4%B9%89"><span class="toc-number">7.</span> <span class="toc-text">结构体定义</span></a></li></ol></div><div class="related panel pjax" data-title="系列文章"><ul><li ><a href="/2026/12/16/c++%E5%85%A5%E9%97%A8%E5%9F%BA%E7%A1%80%E4%BA%8C/" rel="bookmark" title="c++入门基础二">c++入门基础二</a></li><li ><a href="/2026/12/17/c++%E5%85%A5%E9%97%A8%E5%9F%BA%E7%A1%80%E4%B8%89/" rel="bookmark" title="c++入门基础三">c++入门基础三</a></li><li ><a href="/2026/12/18/c++%E5%85%A5%E9%97%A8%E5%9F%BA%E7%A1%80%E5%9B%9B/" rel="bookmark" title="c++入门基础4">c++入门基础4</a></li><li  class="active"><a href="/2026/12/19/c++%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/" rel="bookmark" title="c++进阶知识">c++进阶知识</a></li><li ><a href="/2026/12/20/c++%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%862/" rel="bookmark" title="c++进阶知识2">c++进阶知识2</a></li><li ><a href="/2026/12/21/c++%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%863/" rel="bookmark" title="c++进阶知识3">c++进阶知识3</a></li></ul></div><div class="overview panel" data-title="站点概览"><div class="author" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person"><img class="image" loading="lazy" decoding="async" itemprop="image" alt="John Doe" src="/assets/avatar.jpg"/><p class="name" itemprop="name">John Doe</p><div class="description" itemprop="description"></div></div><nav class="state"><div class="item posts"><a href="/archives/"><span class="count">34</span><span class="name">文章</span></a></div><div class="item categories"><a href="/categories/"><span class="count">29</span><span class="name">分类</span></a></div><div class="item tags"><a href="/tags/"><span class="count">10</span><span class="name">标签</span></a></div></nav><div class="social"><a target="_blank" rel="noopener" href="https://github.com/yourname" class="item github" title="https:&#x2F;&#x2F;github.com&#x2F;yourname"><i class="ic i-github"></i></a></div><div class="menu"><li class="item"><a href="/" rel="section"><i class="ic i-home"></i>首页</a></li></div></div></div></div><ul id="quick"><li class="prev pjax"><a href="/2026/12/20/c++%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%862/" rel="prev" title="上一篇"><i class="ic i-chevron-left"></i></a></li><li class="up"><i class="ic i-arrow-up"></i></li><li class="down"><i class="ic i-arrow-down"></i></li><li class="next pjax"><a href="/2026/12/18/c++%E5%85%A5%E9%97%A8%E5%9F%BA%E7%A1%80%E5%9B%9B/" rel="next" title="下一篇"><i class="ic i-chevron-right"></i></a></li><li class="percent"></li></ul></div></div><div class="dimmer"></div></div><div id="player"></div></main><footer id="footer"><div class="inner"><div class="widgets"><div class="rpost pjax"><h2>随机文章</h2><ul><li class="item"><div class="breadcrumb"><a href="/categories/wp/" title="分类于wp">wp</a><i class="ic i-angle-right"></i><a href="/categories/wp/LitCTF2024/" title="分类于LitCTF2024">LitCTF2024</a></div><span><a href="/2024/06/01/LitCTF2024-wp/">LitCTF2024 wp</a></span></li><li class="item"><div class="breadcrumb"><a href="/categories/c/" title="分类于c++">c++</a><i class="ic i-angle-right"></i><a href="/categories/c/%E7%AC%94%E8%AE%B0/" title="分类于笔记">笔记</a></div><span><a href="/2026/12/20/c++%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%862/">c++进阶知识2</a></span></li><li class="item"><div class="breadcrumb"><a href="/categories/JS/" title="分类于JS">JS</a><i class="ic i-angle-right"></i><a href="/categories/JS/Dom/" title="分类于Dom">Dom</a></div><span><a href="/2025/12/06/%E5%B8%B8%E7%94%A8Dom/">常用Dom</a></span></li><li class="item"><div class="breadcrumb"><a href="/categories/ICT/" title="分类于ICT">ICT</a><i class="ic i-angle-right"></i><a href="/categories/ICT/%E5%8D%8E%E4%B8%BA%E5%A4%A7%E8%B5%9B%E6%9A%91%E5%81%87%E9%9B%86%E8%AE%AD%E8%90%A5/" title="分类于华为大赛暑假集训营">华为大赛暑假集训营</a></div><span><a href="/2025/10/11/%E5%9F%BA%E7%A1%80%E8%BD%AF%E4%BB%B6%E8%AE%AD%E7%BB%83%E8%90%A56/">基础软件训练营6</a></span></li><li class="item"><div class="breadcrumb"><a href="/categories/ctfshow/" title="分类于ctfshow">ctfshow</a><i class="ic i-angle-right"></i><a href="/categories/ctfshow/web150/" title="分类于web150">web150</a></div><span><a href="/2024/06/05/%E6%97%A5%E5%BF%97%E6%B3%A8%E5%85%A5-web150/">日志注入-web150</a></span></li><li class="item"><div class="breadcrumb"><a href="/categories/c/" title="分类于c++">c++</a><i class="ic i-angle-right"></i><a href="/categories/c/%E7%AC%94%E8%AE%B0/" title="分类于笔记">笔记</a></div><span><a href="/2026/12/16/c++%E5%85%A5%E9%97%A8%E5%9F%BA%E7%A1%80%E4%BA%8C/">c++入门基础二</a></span></li><li class="item"><div class="breadcrumb"><a href="/categories/ICT/" title="分类于ICT">ICT</a><i class="ic i-angle-right"></i><a href="/categories/ICT/%E5%8D%8E%E4%B8%BA%E5%A4%A7%E8%B5%9B%E6%9A%91%E5%81%87%E9%9B%86%E8%AE%AD%E8%90%A5/" title="分类于华为大赛暑假集训营">华为大赛暑假集训营</a></div><span><a href="/2025/10/28/%E5%9F%BA%E7%A1%80%E8%BD%AF%E4%BB%B6%E8%AE%AD%E7%BB%83%E8%90%A510/">基础软件训练营10</a></span></li><li class="item"><div class="breadcrumb"><a href="/categories/ctfshow/" title="分类于ctfshow">ctfshow</a><i class="ic i-angle-right"></i><a href="/categories/ctfshow/web144/" title="分类于web144">web144</a></div><span><a href="/2024/05/27/eval%E4%B8%AD%E7%9A%84return-web144/">eval中的return-web144</a></span></li><li class="item"><div class="breadcrumb"><a href="/categories/c/" title="分类于c++">c++</a><i class="ic i-angle-right"></i><a href="/categories/c/%E7%AC%94%E8%AE%B0/" title="分类于笔记">笔记</a></div><span><a href="/2026/12/19/c++%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/">c++进阶知识</a></span></li><li class="item"><div class="breadcrumb"><a href="/categories/ICT/" title="分类于ICT">ICT</a><i class="ic i-angle-right"></i><a href="/categories/ICT/%E5%9F%BA%E7%A1%80%E8%BD%AF%E4%BB%B6%E8%AE%AD%E7%BB%83%E8%90%A53/" title="分类于基础软件训练营3">基础软件训练营3</a></div><span><a href="/2025/09/29/%E5%9F%BA%E7%A1%80%E8%BD%AF%E4%BB%B6%E8%AE%AD%E7%BB%83%E8%90%A52/">基础软件训练营2</a></span></li></ul></div><div class="rpost pjax"><h2>最新评论</h2></div></div><div class="status"><div class="copyright">&copy; 2022 -<span itemprop="copyrightYear">2026</span><span class="with-love"><i class="ic i-sakura rotate"></i></span><span class="author" itemprop="copyrightHolder">John Doe @ testName</span></div><div class="count"><span class="post-meta-item-icon"><i class="ic i-chart-area"></i></span><span title="站点总字数">99k 字</span><span class="post-meta-divider"> | </span><span class="post-meta-item-icon"><i class="ic i-coffee"></i></span><span title="站点阅读时长">1:30</span></div><div class="powered-by">基于 <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> & Theme.<a target="_blank" rel="noopener" href="https://github.com/theme-shoka-x/hexo-theme-shokaX/">ShokaX</a></div></div></div></footer></div><script data-config type="text/javascript">var LOCAL = {
+    ispost: true,
+    path: `2026/12/19/c++进阶知识/`,
+    favicon: {
+        show: `（●´3｀●）やれやれだぜ`,
+        hide: `(´Д｀)大変だ！`
+    },
+    search: {
+        placeholder: "文章搜索",
+        empty: "关于 「 ${query} 」，什么也没搜到",
+        stats: "${time} ms 内找到 ${hits} 条结果"
+    },
+    nocopy: "false",
+    copyright: `复制成功，转载请遵守 <i class="ic i-creative-commons"></i>BY-NC-SA 协议。`,
+    copy_tex: false,
+    katex: false,
+    mermaid: false,
+    audio: undefined,
+    nocopy: false,
+    outime: true,
+    template: `<div class="note warning"><p><span class="label warning">文章时效性提示</span><br>这是一篇发布于 {{publish}} 天前，最后一次更新在 {{updated}} 天前的文章，部分信息可能已经发生改变，请注意甄别。</p></div>`,
+    quiz: {
+        choice: `单选题`,
+        multiple: `多选题`,
+        true_false: `判断题`,
+        essay: `问答题`,
+        gap_fill: `填空题`,
+        mistake: `错题备注`
+    }
+};
+</script><script src="/js/siteInit.js?v=0.5.4" type="module" fetchpriority="high" defer></script></body></html>
